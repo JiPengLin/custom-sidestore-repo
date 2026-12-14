@@ -15,6 +15,7 @@
 | **PiliPlus** | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus) | `com.example.piliplus` | iOS 14.0+ | 第三方轻量 Bilibili 客户端 |
 | **知乎--** | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus) | `com.huamurui.ZhihuMinusMinus` | iOS 16.4+ | 轻量、无广告的第三方知乎客户端 |
 | **TiebaPure** | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS) | `com.infinityf4p.TiebaPure` | iOS 16.4+ | 原生 SwiftUI 编写的纯净百度贴吧客户端 |
+| **HentaiPark** | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | `com.hentaipark.hentaiPark` | iOS 15.0+ | 跨平台内容聚合阅读与播放客户端 |
 
 ---
 
@@ -53,6 +54,10 @@
   ```text
   https://JiPengLin.github.io/custom-sidestore-repo/tieba.json
   ```
+* **HentaiPark 独立源**：
+  ```text
+  https://JiPengLin.github.io/custom-sidestore-repo/hentaipark.json
+  ```
 
 ---
 
@@ -75,3 +80,4 @@
    - PiliPlus：[bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus)
    - 知乎--：[huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus)
    - TiebaPure：[infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS)
+   - HentaiPark：[twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park)

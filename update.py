@@ -9,6 +9,7 @@ import urllib.request
 PILI_REPO = "bggRGjQaUbCoE/PiliPlus"
 ZHIHU_SOURCE_URL = "https://github.com/huamurui/zhihu-minus-minus/releases/latest/download/altstore-source.json"
 TIEBA_REPO = "infinityf4p/TiebaPure-iOS"
+HENTAIPARK_REPO = "twobirdsfly/Hentai-Park"
 
 SOURCE_NAME = "JiPengLin 的精选加速源"
 SOURCE_IDENTIFIER = "com.jipenglin.custom.source"
@@ -29,6 +30,10 @@ PILI_SCREENSHOTS = [
 # 2. TiebaPure 贴吧配置（使用提取自官方 IPA 的原生高清图标）
 TIEBA_BUNDLE_ID = "com.infinityf4p.TiebaPure"
 TIEBA_ICON = "https://cdn.jsdelivr.net/gh/bebound/AltGallery@master/apps/TiebaPure/icon.png"
+
+# 3. HentaiPark 配置
+HENTAIPARK_BUNDLE_ID = "com.hentaipark.hentaiPark"
+HENTAIPARK_ICON = "https://cdn.jsdelivr.net/gh/twobirdsfly/Hentai-Park@main/assets/branding/app_icon.png"
 # ===============================================
 
 def extract_pili_version_and_build(filename: str, fallback_tag: str):
@@ -49,6 +54,9 @@ def parse_semver(ver_str: str) -> list[int]:
 
 def http_get_json(url: str) -> dict | list:
     headers = {"User-Agent": "AltStore-Updater", "Accept": "application/json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and "api.github.com" in url:
+        headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
@@ -182,6 +190,69 @@ def build_tiebapure_app():
         "versions": versions
     }, news
 
+def extract_hentaipark_version_and_build(filename: str, fallback_tag: str):
+    match = re.search(r"^HentaiPark-(.+?)-(\d+)-ios-.*\.ipa$", filename, re.IGNORECASE)
+    if match:
+        return match.group(1), match.group(2)
+    return fallback_tag.lstrip("v"), "1"
+
+def build_hentaipark_app():
+    url = f"https://api.github.com/repos/{HENTAIPARK_REPO}/releases?per_page=20"
+    releases = http_get_json(url)
+    versions = []
+    news = []
+    for rel in releases:
+        if rel.get("draft"): continue
+        tag = rel.get("tag_name") or ""
+        if not tag: continue
+
+        ipa_asset = next((a for a in rel.get("assets", []) if a.get("name", "").lower().endswith(".ipa")), None)
+        if not ipa_asset: continue
+
+        version, build_ver = extract_hentaipark_version_and_build(ipa_asset.get("name", ""), tag)
+        date_str = rel.get("published_at", "")[:10]
+        download_url = f"{IPA_PROXY_PREFIX}{ipa_asset['browser_download_url']}" if IPA_PROXY_PREFIX else ipa_asset['browser_download_url']
+
+        versions.append({
+            "version": version,
+            "buildVersion": build_ver,
+            "date": date_str,
+            "localizedDescription": (rel.get("body") or "").strip() or "跨平台内容聚合阅读与播放客户端",
+            "downloadURL": download_url,
+            "size": ipa_asset.get("size", 0),
+            "minOSVersion": "15.0"
+        })
+        news.append({
+            "title": f"HentaiPark {version}",
+            "identifier": f"hentaipark-{version}",
+            "caption": rel.get("name") or f"Release {tag}",
+            "date": date_str,
+            "tintColor": "#C96442",
+            "notify": True,
+            "appID": HENTAIPARK_BUNDLE_ID,
+            "url": rel.get("html_url")
+        })
+
+    versions.sort(key=lambda v: (parse_semver(v["version"]), int(v.get("buildVersion", 0))), reverse=True)
+    return {
+        "name": "HentaiPark",
+        "bundleIdentifier": HENTAIPARK_BUNDLE_ID,
+        "developerName": "twobirdsfly",
+        "subtitle": "跨平台内容聚合阅读与播放客户端",
+        "localizedDescription": "汇聚本子、里番、JAV、写真、视频、小说与游戏的内容聚合客户端，支持跨站检索、收藏追更与离线下载（国内镜像加速版）。",
+        "iconURL": HENTAIPARK_ICON,
+        "tintColor": "#C96442",
+        "category": "entertainment",
+        "appPermissions": {
+            "entitlements": [],
+            "privacy": {
+                "NSFaceIDUsageDescription": "Authenticate to unlock HentaiPark.",
+                "NSPhotoLibraryAddUsageDescription": "Save the selected page to your photo library."
+            }
+        },
+        "versions": versions
+    }, news
+
 def main():
     print("正在拉取 PiliPlus...")
     pili_app, pili_news = build_piliplus_app()
@@ -192,6 +263,9 @@ def main():
     print("正在拉取 TiebaPure...")
     tieba_app, tieba_news = build_tiebapure_app()
 
+    print("正在拉取 HentaiPark...")
+    hentaipark_app, hentaipark_news = build_hentaipark_app()
+
     # 1. 生成聚合源 apps.json
     combined_source = {
         "name": SOURCE_NAME,
@@ -199,8 +273,8 @@ def main():
         "subtitle": "精选 iOS 应用国内镜像加速源",
         "description": "专为 SideStore 与 LiveContainer 适配的聚合加速源",
         "iconURL": PILI_ICON,
-        "apps": [pili_app, zhihu_app, tieba_app],
-        "news": sorted(pili_news + zhihu_news + tieba_news, key=lambda n: n["date"], reverse=True)
+        "apps": [pili_app, zhihu_app, tieba_app, hentaipark_app],
+        "news": sorted(pili_news + zhihu_news + tieba_news + hentaipark_news, key=lambda n: n["date"], reverse=True)
     }
     with open("apps.json", "w", encoding="utf-8") as f:
         json.dump(combined_source, f, indent=2, ensure_ascii=False)
@@ -241,7 +315,19 @@ def main():
     with open("piliplus.json", "w", encoding="utf-8") as f:
         json.dump(pili_source, f, indent=2, ensure_ascii=False)
 
-    print("已成功更新 apps.json, zhihu.json, tieba.json 和 piliplus.json！")
+    # 5. 单独生成 hentaipark.json
+    hentaipark_source = {
+        "name": "HentaiPark (国内镜像源)",
+        "identifier": "com.hentaipark.hentaiPark.source",
+        "subtitle": "跨平台内容聚合阅读与播放客户端",
+        "iconURL": HENTAIPARK_ICON,
+        "apps": [hentaipark_app],
+        "news": hentaipark_news
+    }
+    with open("hentaipark.json", "w", encoding="utf-8") as f:
+        json.dump(hentaipark_source, f, indent=2, ensure_ascii=False)
+
+    print("已成功更新 apps.json, zhihu.json, tieba.json, piliplus.json 和 hentaipark.json！")
 
 if __name__ == "__main__":
     main()
