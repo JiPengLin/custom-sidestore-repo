@@ -10,6 +10,7 @@ PILI_REPO = "bggRGjQaUbCoE/PiliPlus"
 ZHIHU_SOURCE_URL = "https://github.com/huamurui/zhihu-minus-minus/releases/latest/download/altstore-source.json"
 TIEBA_REPO = "infinityf4p/TiebaPure-iOS"
 HENTAIPARK_REPO = "twobirdsfly/Hentai-Park"
+CODA_REPO = "Wow-CaiCai/Coda"
 
 SOURCE_NAME = "JiPengLin 的精选加速源"
 SOURCE_IDENTIFIER = "com.jipenglin.custom.source"
@@ -34,6 +35,17 @@ TIEBA_ICON = "https://cdn.jsdelivr.net/gh/bebound/AltGallery@master/apps/TiebaPu
 # 3. HentaiPark 配置
 HENTAIPARK_BUNDLE_ID = "com.hentaipark.hentaiPark"
 HENTAIPARK_ICON = "https://cdn.jsdelivr.net/gh/twobirdsfly/Hentai-Park@main/assets/branding/app_icon.png"
+
+# 4. Coda 聚合音乐配置
+CODA_BUNDLE_ID = "wow.caicai.coda"
+CODA_CDN = "https://cdn.jsdelivr.net/gh/Wow-CaiCai/Coda@main"
+CODA_ICON = f"{CODA_CDN}/docs/assets/icon.png"
+CODA_SCREENSHOTS = [
+    f"{CODA_CDN}/site/assets/screenshots/ios/home.png",
+    f"{CODA_CDN}/site/assets/screenshots/ios/player.png",
+    f"{CODA_CDN}/site/assets/screenshots/ios/lyrics.png",
+    f"{CODA_CDN}/site/assets/screenshots/ios/search.png"
+]
 # ===============================================
 
 def extract_pili_version_and_build(filename: str, fallback_tag: str):
@@ -253,6 +265,80 @@ def build_hentaipark_app():
         "versions": versions
     }, news
 
+def build_coda_app():
+    url = f"https://api.github.com/repos/{CODA_REPO}/releases?per_page=20"
+    releases = http_get_json(url)
+    versions = []
+    news = []
+    for rel in releases:
+        if rel.get("draft"): continue
+        tag = rel.get("tag_name") or ""
+        if not tag: continue
+
+        ipa_asset = next((a for a in rel.get("assets", []) if a.get("name", "").lower().endswith(".ipa")), None)
+        if not ipa_asset: continue
+
+        version = tag.lstrip("v")
+        build_ver = "1"
+        min_os = "16.0"
+        desc = (rel.get("body") or "").strip() or "原生多平台聚合音乐客户端"
+        date_str = rel.get("published_at", "")[:10]
+
+        altstore_asset = next((a for a in rel.get("assets", []) if a.get("name", "").lower() == "altstore.json"), None)
+        if altstore_asset:
+            try:
+                meta = http_get_json(altstore_asset["browser_download_url"])
+                meta_ver = meta["apps"][0]["versions"][0]
+                version = meta_ver.get("version") or version
+                build_ver = str(meta_ver.get("buildVersion") or build_ver)
+                min_os = meta_ver.get("minOSVersion") or min_os
+                desc = (meta_ver.get("localizedDescription") or "").strip() or desc
+                date_str = meta_ver.get("date") or date_str
+            except Exception as exc:
+                print(f"警告: 读取 Coda {tag} altstore.json 失败，使用 Release 回退信息: {exc}")
+
+        download_url = f"{IPA_PROXY_PREFIX}{ipa_asset['browser_download_url']}" if IPA_PROXY_PREFIX else ipa_asset['browser_download_url']
+        ver_entry = {
+            "version": version,
+            "buildVersion": build_ver,
+            "date": date_str,
+            "localizedDescription": desc,
+            "downloadURL": download_url,
+            "size": ipa_asset.get("size", 0),
+            "minOSVersion": min_os
+        }
+        versions.append(ver_entry)
+        news.append({
+            "title": f"Coda {version}",
+            "identifier": f"coda-{version}",
+            "caption": rel.get("name") or f"Release {tag}",
+            "date": date_str,
+            "tintColor": "#EC4949",
+            "notify": True,
+            "appID": CODA_BUNDLE_ID,
+            "url": rel.get("html_url")
+        })
+
+    versions.sort(key=lambda v: (parse_semver(v["version"]), int(v.get("buildVersion", 0))), reverse=True)
+    return {
+        "name": "Coda",
+        "bundleIdentifier": CODA_BUNDLE_ID,
+        "developerName": "Wow-CaiCai",
+        "subtitle": "原生多平台聚合音乐客户端",
+        "localizedDescription": "原生播放、歌词与歌单管理。在「设置 › 插件」安装插件后接入多平台音乐服务，可用功能由插件决定。安装前需对 IPA 签名（国内镜像加速版）。",
+        "iconURL": CODA_ICON,
+        "screenshots": CODA_SCREENSHOTS,
+        "tintColor": "#EC4949",
+        "category": "entertainment",
+        "appPermissions": {
+            "entitlements": [],
+            "privacy": {
+                "NSPhotoLibraryAddUsageDescription": "用于将听歌报告图片存储到照片。"
+            }
+        },
+        "versions": versions
+    }, news
+
 def main():
     print("正在拉取 PiliPlus...")
     pili_app, pili_news = build_piliplus_app()
@@ -266,6 +352,9 @@ def main():
     print("正在拉取 HentaiPark...")
     hentaipark_app, hentaipark_news = build_hentaipark_app()
 
+    print("正在拉取 Coda...")
+    coda_app, coda_news = build_coda_app()
+
     # 1. 生成聚合源 apps.json
     combined_source = {
         "name": SOURCE_NAME,
@@ -273,8 +362,8 @@ def main():
         "subtitle": "精选 iOS 应用国内镜像加速源",
         "description": "专为 SideStore 与 LiveContainer 适配的聚合加速源",
         "iconURL": PILI_ICON,
-        "apps": [pili_app, zhihu_app, tieba_app, hentaipark_app],
-        "news": sorted(pili_news + zhihu_news + tieba_news + hentaipark_news, key=lambda n: n["date"], reverse=True)
+        "apps": [pili_app, zhihu_app, tieba_app, hentaipark_app, coda_app],
+        "news": sorted(pili_news + zhihu_news + tieba_news + hentaipark_news + coda_news, key=lambda n: n["date"], reverse=True)
     }
     with open("apps.json", "w", encoding="utf-8") as f:
         json.dump(combined_source, f, indent=2, ensure_ascii=False)
@@ -327,7 +416,19 @@ def main():
     with open("hentaipark.json", "w", encoding="utf-8") as f:
         json.dump(hentaipark_source, f, indent=2, ensure_ascii=False)
 
-    print("已成功更新 apps.json, zhihu.json, tieba.json, piliplus.json 和 hentaipark.json！")
+    # 6. 单独生成 coda.json
+    coda_source = {
+        "name": "Coda (国内镜像源)",
+        "identifier": "wow.caicai.coda.source",
+        "subtitle": "原生多平台聚合音乐客户端",
+        "iconURL": CODA_ICON,
+        "apps": [coda_app],
+        "news": coda_news
+    }
+    with open("coda.json", "w", encoding="utf-8") as f:
+        json.dump(coda_source, f, indent=2, ensure_ascii=False)
+
+    print("已成功更新 apps.json, zhihu.json, tieba.json, piliplus.json, hentaipark.json 和 coda.json！")
 
 if __name__ == "__main__":
     main()
