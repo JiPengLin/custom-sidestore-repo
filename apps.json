@@ -210,11 +210,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "0.10.2",
+          "version": "0.10.3",
           "buildVersion": "1",
-          "date": "2026-12-15",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.2/zhihu-minus-minus-v0.10.2-unsigned.ipa",
-          "size": 14945592,
+          "date": "2026-12-16",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.3/zhihu-minus-minus-v0.10.3-unsigned.ipa",
+          "size": 15361147,
           "minOSVersion": "16.4"
         }
       ],
@@ -395,6 +395,15 @@
       },
       "versions": [
         {
+          "version": "0.17.2",
+          "buildVersion": "93",
+          "date": "2026-12-16",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- Android 聚合搜索支持按内容范围、媒体类型和分类缩小搜索范围，也可以在浏览站点时直接打开站点设置。\n- Linux 首次使用时可以设置封面模糊、窗口失焦时隐藏内容和应用锁，并选择首页展示的分类。\n\n### 改进\n\n- Android、iOS、iPadOS、macOS、Windows 和 Web 优化首次使用引导，支持全选或清空兴趣分类，并显示已选数量。\n- Android 改进首页书架的刷新、分页和横向滑动，优化详情页标签排版，并为缺少封面的音频作品提供默认封面。\n- Android 和 Windows 在站点需要登录、限制访问或内容已删除时显示更明确的提示。\n- 翻译服务遇到临时网络故障时会尝试备用地址，Android 翻译长文本时也会分成更短的段落。\n\n### 修复\n\n- 修复 Web 首次设置时，窗口高度不足或译文较长导致无法点击完成按钮的问题。\n- 修复 Android 快速切换首页栏目时部分选择未保存，以及整页作品被筛选隐藏后书架不再加载的问题。\n\n## English\n\n### New\n\n- Android now lets you narrow cross-site searches by content scope, media type and category, and open site settings while browsing.\n- On Linux, you can now set up cover blurring, hide content when the window loses focus, enable the app lock and choose home categories during first launch.\n\n### Improvements\n\n- First-run setup on Android, iOS, iPadOS, macOS, Windows and the web now lets you select or clear all categories and shows how many are selected.\n- Android improves home shelf refresh, pagination and horizontal scrolling, refines tag layouts on detail pages and adds a default cover for audio works without artwork.\n- Android and Windows now provide clearer messages when a site requires sign-in, restricts access or no longer has the requested content.\n- Translation now tries a fallback address after temporary network failures. Android also splits long passages into smaller chunks for translation.\n\n### Fixes\n\n- Fixed an issue that could put the Finish button out of reach during web setup in short windows or languages with longer labels.\n- Fixed Android home shelf choices sometimes failing to save after rapid changes and shelves stopping pagination when filters hid an entire page.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.2/HentaiPark-0.17.2-93-ios-arm64-unsigned.ipa",
+          "size": 19575055,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.17.1",
           "buildVersion": "92",
           "date": "2026-12-15",
@@ -540,14 +549,24 @@
   ],
   "news": [
     {
-      "title": "知乎-- 0.10.2",
-      "identifier": "zhihu-0.10.2",
-      "caption": "Version 0.10.2 发布",
-      "date": "2026-12-15",
+      "title": "知乎-- 0.10.3",
+      "identifier": "zhihu-0.10.3",
+      "caption": "Version 0.10.3 发布",
+      "date": "2026-12-16",
       "tintColor": "#0066FF",
       "notify": true,
       "appID": "com.huamurui.ZhihuMinusMinus",
       "url": "https://github.com/huamurui/zhihu-minus-minus/releases"
+    },
+    {
+      "title": "HentaiPark 0.17.2",
+      "identifier": "hentaipark-0.17.2",
+      "caption": "HentaiPark v0.17.2",
+      "date": "2026-12-16",
+      "tintColor": "#C96442",
+      "notify": true,
+      "appID": "com.hentaipark.hentaiPark",
+      "url": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.2"
     },
     {
       "title": "HentaiPark 0.17.1",
