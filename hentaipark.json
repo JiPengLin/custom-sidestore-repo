@@ -22,6 +22,15 @@
       },
       "versions": [
         {
+          "version": "0.17.4",
+          "buildVersion": "95",
+          "date": "2026-12-18",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- 反向搜图支持在隔离浏览器中完成上传和验证，并可继续加载更多候选结果。\n- Web、Windows、Linux 和 Apple 客户端完善站点浏览、动态筛选与反向搜图流程。\n\n### 改进\n\n- 支持按应用版本范围安装和运行站点插件，超出范围的插件会暂停运行并保留用户数据。\n- 应用更新检查可查看另一个候选版本，并在正式版低于当前版本时提示版本回退。\n- 改进站点验证、资源访问、翻译响应和 Web 文本处理，减少验证卡住及内容读取失败。\n- 动态筛选支持多选、选项搜索，并保留旧版本保存的筛选值。\n\n### 修复\n\n- 修复反向搜图上传后结果地址校验不严格、重复加载和分页续载异常。\n- 修复 E-Hentai 切换站点设置后列表项目可能打开错误画廊的问题。\n- 修复 PixiBB 标签请求重复和标签较多时加载缓慢的问题。\n- 修复百度验证码结果未被明确提示，以及 Google Lens 结果模式失效的问题。\n\n### 插件更新\n\n- 谷歌智能镜头 0.0.13 修复当前结果页参数。\n- 百度 0.0.9 增加验证码提示。\n- E-Hentai 0.0.26 保留原站画廊地址。\n- PixiBB 0.0.10 改进标签解析和并发加载。\n\n### 注意事项\n\n- 站点验证、反向搜图和部分翻译功能仍取决于第三方站点的可用性。\n- 超出当前应用版本范围的已安装插件会暂停运行，不会删除设置、Cookie 或其他站点数据。\n\n## English\n\n### New\n\n- Reverse image search can complete uploads and verification in an isolated browser, then load more candidates.\n- Web, Windows, Linux and Apple clients improve site browsing, dynamic filters and reverse image search.\n\n### Improvements\n\n- Plugins can declare an application version range. Out-of-range plugins are paused while their user data is kept.\n- App update checks can show an alternate candidate and warn when the stable release would be a downgrade.\n- Site verification, resource loading, translation responses and Web text handling are more reliable.\n- Dynamic filters support multiple selections and option search while preserving values saved by older versions.\n\n### Fixes\n\n- Fixed loose result URL checks, duplicate loads and continuation errors after reverse image uploads.\n- Fixed E-Hentai list items opening the wrong gallery after changing the site setting.\n- Fixed duplicate PixiBB tag requests and slow loading with many tags.\n- Fixed unclear Baidu verification results and Google Lens result mode handling.\n\n### Plugin updates\n\n- Google Lens 0.0.13 fixes current result page parameters.\n- Baidu 0.0.9 adds a verification message.\n- E-Hentai 0.0.26 keeps the gallery origin in list items.\n- PixiBB 0.0.10 improves tag parsing and concurrent loading.\n\n### Notes\n\n- Site verification, reverse image search and some translation features still depend on third-party service availability.\n- Installed plugins outside the current application version range are paused. Their settings, cookies and other site data are kept.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.4/HentaiPark-0.17.4-95-ios-arm64-unsigned.ipa",
+          "size": 19921064,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.17.3",
           "buildVersion": "94",
           "date": "2026-12-17",
@@ -142,6 +151,16 @@
     }
   ],
   "news": [
+    {
+      "title": "HentaiPark 0.17.4",
+      "identifier": "hentaipark-0.17.4",
+      "caption": "HentaiPark v0.17.4",
+      "date": "2026-12-18",
+      "tintColor": "#C96442",
+      "notify": true,
+      "appID": "com.hentaipark.hentaiPark",
+      "url": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.4"
+    },
     {
       "title": "HentaiPark 0.17.3",
       "identifier": "hentaipark-0.17.3",
