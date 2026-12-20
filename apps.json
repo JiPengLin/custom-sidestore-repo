@@ -395,6 +395,15 @@
       },
       "versions": [
         {
+          "version": "0.17.5",
+          "buildVersion": "96",
+          "date": "2026-12-20",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- Android 可在谷歌翻译和自定义翻译 API 之间切换，并设置接口地址、模型和密钥。\n- Android 详情页可选择自动排列预览图，或固定每行显示 2 至 6 张。\n- Android 点播播放器支持快进或快退 5 秒、还原画面缩放与旋转，以及查看视频编码和缓冲信息。\n\n### 改进\n\n- 添加站点时可查看分类、类型和简介。Android 可在当前页面勾选多个站点，再逐个确认安装。\n- Apple 客户端恢复图文书架和站点网格，聚合搜索优先展示有作品预览的结果。\n- Android 切换剧集时保留播放倍速，播放失败后仍可切换线路。\n- 改进分段视频的播放和离线定位。无法合并为单个视频时，下载会保留可播放的本地清单和分片。\n- 改进部分站点的图片加载，翻译为简体中文时会转换译文中残留的繁体字。\n\n### 修复\n\n- 修复 Android 部分站点登录时验证码无法加载的问题，系统 WebView 不支持站点隔离时会提示更新。\n- 修复空编号规则干扰作品识别的问题，搜索时会按所选站点识别作品编号。\n- 修复使用代理时本地 DNS 结果可能导致连接失败或域名分流规则失效的问题。\n\n## English\n\n### New\n\n- On Android, switch between Google Translate and a custom translation API with your own endpoint, model and API key.\n- Android detail pages can arrange previews automatically or show 2 to 6 images per row.\n- The Android video player now lets you skip 5 seconds in either direction, reset zoom and rotation, and view codec and buffering details.\n\n### Improvements\n\n- Review each site's category, media type and description before adding it. On Android, select multiple sites on the current page and confirm each installation separately.\n- Apple devices regain illustrated bookshelves and site grids. Cross-site search now shows results with previews first.\n- Android keeps your playback speed between episodes and lets you switch streams after a playback error.\n- Segmented videos play and seek more reliably offline. If segments cannot be combined into one video, downloads retain a playable local playlist and its segments.\n- Images load more reliably on some sites. Simplified Chinese translations now convert remaining Traditional Chinese characters.\n\n### Fixes\n\n- Fixed missing login challenges on some Android sites. Android now prompts you to update WebView if it lacks site isolation support.\n- Empty matching rules no longer interfere with work ID recognition. Search uses the rules of the selected sites.\n- Fixed proxy connection failures and domain routing issues caused by local DNS responses.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.5/HentaiPark-0.17.5-96-ios-arm64-unsigned.ipa",
+          "size": 20459956,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.17.4",
           "buildVersion": "95",
           "date": "2026-12-18",
@@ -566,6 +575,16 @@
     }
   ],
   "news": [
+    {
+      "title": "HentaiPark 0.17.5",
+      "identifier": "hentaipark-0.17.5",
+      "caption": "HentaiPark v0.17.5",
+      "date": "2026-12-20",
+      "tintColor": "#C96442",
+      "notify": true,
+      "appID": "com.hentaipark.hentaiPark",
+      "url": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.5"
+    },
     {
       "title": "HentaiPark 0.17.4",
       "identifier": "hentaipark-0.17.4",
