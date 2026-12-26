@@ -20,6 +20,15 @@
       "tintColor": "#00AEEF",
       "versions": [
         {
+          "version": "2.2.2",
+          "buildVersion": "5717",
+          "date": "2026-12-26",
+          "localizedDescription": "支持离线听音频\r\n支持只缓存视频音频\r\n支持自动刷新账号 Token\r\n合集列表支持缓存所有分 P\r\n媒体通知添加切换上/下一个按钮\r\n支持极验v4登录验证 #3766 by @a2722 \r\n支持复制直播弹幕/SC 文本 #3729 by @SummerRay160\r\n其他\r\n\r\n修复 bug\r\n修复 #3611 #3675\r\n修复视频 CDN 链接\r\n修复 #3608 by @milk2715093695\r\n修复 HTTP/2 #3712 by @wulian-blink\r\nLinux 去掉最小窗口限制 #3579 by @AoiAihana\r\n修复 macOS 窗口问题 #3672 by @milk2715093695",
+          "downloadURL": "https://gh-proxy.com/https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre/PiliPlus_ios_2.2.2%2B5717.ipa",
+          "size": 25152372,
+          "minOSVersion": "14.0"
+        },
+        {
           "version": "2.2.1",
           "buildVersion": "5655",
           "date": "2026-11-14",
@@ -188,15 +197,6 @@
           "localizedDescription": "支持评论区投票\r\n支持显示话题折叠内容\r\n支持显示动态`赞与转发`详情\r\n动态支持点击评论按钮直达评论区\r\n专栏支持跨行复制 #2437 by @My-Responsitories\r\n视频字幕支持未登录使用 #2426 by @My-Responsitories\r\n支持导出 `vtt`、`srt` 格式字幕 co-by @My-Responsitories\r\n解码格式设置改为多选 #2426 by @My-Responsitories #2444 co-by @Starfallan\r\n其他调整 #2426 by @My-Responsitories\r\n\r\n界面优化\r\n调整默认滑动弹簧系数\r\n安卓硬解优先使用 `mediacodec` \r\nLinux 构建优化 #2441 by @VillagerTom\r\n\r\n修复桌面端富文本选中编辑\r\n修复 bug\r\n\r\n其他调整",
           "downloadURL": "https://gh-proxy.com/https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.1.0/PiliPlus_ios_2.1.0%2B5109.ipa",
           "size": 23440601,
-          "minOSVersion": "14.0"
-        },
-        {
-          "version": "2.0.9.2",
-          "buildVersion": "5051",
-          "date": "2026-06-13",
-          "localizedDescription": "修复 bug\r\n其他调整 #2404 by @My-Responsitories",
-          "downloadURL": "https://gh-proxy.com/https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.0.9.2/PiliPlus_ios_2.0.9%2B5051.ipa",
-          "size": 23393835,
           "minOSVersion": "14.0"
         }
       ]
@@ -611,6 +611,16 @@
     }
   ],
   "news": [
+    {
+      "title": "PiliPlus 2.2.2-pre",
+      "identifier": "pili-2.2.2-pre",
+      "caption": "2.2.2-pre",
+      "date": "2026-12-26",
+      "tintColor": "#00AEEF",
+      "notify": true,
+      "appID": "com.example.piliplus",
+      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre"
+    },
     {
       "title": "HentaiPark 0.18.2",
       "identifier": "hentaipark-0.18.2",
@@ -1170,16 +1180,6 @@
       "notify": true,
       "appID": "com.example.piliplus",
       "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.1.0"
-    },
-    {
-      "title": "PiliPlus 2.0.9.2",
-      "identifier": "pili-2.0.9.2",
-      "caption": "2.0.9.2",
-      "date": "2026-06-13",
-      "tintColor": "#00AEEF",
-      "notify": true,
-      "appID": "com.example.piliplus",
-      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.0.9.2"
     }
   ]
 }
