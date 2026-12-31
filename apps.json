@@ -395,6 +395,15 @@
       },
       "versions": [
         {
+          "version": "0.19.2",
+          "buildVersion": "107",
+          "date": "2026-12-31",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- 最近的收藏和屏蔽操作可以逐项撤销。连续操作多部作品时，也可以一次撤销整组更改。\n- Android 和 Linux 恢复备份前可先预览内容，确认哪些数据会合并、哪些设置和站点登录状态可能被替换。\n- Android 支持从仓库批量安装站点。可以按分类和关键词筛选，安装前统一核对版本和访问范围。\n- Web 服务端可同时开放 HTTPS 代理和可信局域网 HTTP 直连。两个入口共用书库，分别登录和退出。\n\n### 改进\n\n- 内容翻译会保留已完成的译文，重新打开时可以直接阅读。小说按阅读位置逐段翻译，网络中断时仍可阅读原文。无痕模式不会保存新译文。\n- 以图搜图时可以拖动选区或输入四条边界的像素值，上传前能更精确地裁剪图片。\n- 聚合搜索可以单独重试加载失败的站点。添加订阅时会根据站点和订阅类型提示应填写的内容。\n- 调整了作品详情页的阅读、播放和目录入口，窄屏和大字号下更容易找到常用操作。\n- Apple 设备开启隐私遮罩后，弹窗也会随主窗口隐藏内容。返回书库时更容易回到上次浏览的位置。\n- 酒馆回复保存失败时可以重试或复制未保存的内容。生成会话摘要时可以选择纳入最近多少条消息。\n\n### 修复\n\n- 修复了在一个窗口确认删除历史记录时，另一个窗口刚更新的进度也可能被删除的问题。\n- 修复了小说译文与原文字数不同时，切换显示语言后阅读位置可能偏移的问题。\n- 修复了 Apple 设备在短视频列表加载下一页时点击下一条，加载完成后仍停留在原视频的问题。\n- 修复了 Apple 设备完成站点验证后，应用仍可能提示验证未完成的问题。\n\n### 插件更新\n\n- MissAV 0.0.20 改用 missav.live 为主站，保留 missav.ai 作为备用站，兼容两个域名的作品链接。\n\n## English\n\n### New\n\n- You can undo recent changes to favorites and blocked items individually or undo a group of changes made in quick succession.\n- On Android and Linux, preview a backup before restoring it to see which data will merge and which settings and site sign-ins may be replaced.\n- Android can install multiple sites from a repository at once. Filter by category or keyword and review versions and permissions before installing.\n- A Web server can now accept both HTTPS proxy connections and direct HTTP connections on a trusted local network. The two addresses share a library but have separate sign-ins.\n\n### Improvements\n\n- Completed translations are saved for the next time you open a work. Novels are translated paragraph by paragraph as you read, and the original text remains available if you lose your connection. Private browsing saves no new translations.\n- For reverse image searches, drag the selection or enter pixel coordinates for all four edges to fine-tune the crop before uploading.\n- You can retry just the sites that failed in a multi-site search. Subscription forms now show what to enter for the selected site and subscription type.\n- Read, play and chapter list controls are easier to find on work pages, especially on narrow screens and with large text.\n- On Apple devices, the privacy screen now covers dialogs along with the main window. Returning to the library also takes you back to where you were browsing.\n- If a Tavern reply fails to save, you can retry or copy the unsaved text. You can also choose how many recent messages to include in a conversation summary.\n\n### Fixes\n\n- Fixed an issue where confirming history removal in one window could delete progress just updated in another window.\n- Fixed reading position shifts when switching between a novel and a translation of a different length.\n- Fixed an issue on Apple devices where tapping Next while more short videos were loading could leave you on the same video.\n- Fixed an issue on Apple devices where the app could still report a pending site verification after you completed it.\n\n### Plugin updates\n\n- MissAV 0.0.20 now uses missav.live as the main site and keeps missav.ai as a fallback. Links from both domains are supported.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.2/HentaiPark-0.19.2-107-ios-arm64-unsigned.ipa",
+          "size": 22833955,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.19.1",
           "buildVersion": "106",
           "date": "2026-12-29",
@@ -564,15 +573,6 @@
           "downloadURL": "https://gh-proxy.com/https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
           "size": 18053575,
           "minOSVersion": "15.0"
-        },
-        {
-          "version": "0.15.5",
-          "buildVersion": "86",
-          "date": "2026-11-29",
-          "localizedDescription": "## 中文\n\n### 新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n\n### 改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n\n### 修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n\n### 插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n\n### 注意事项\n- 旧版 Web 备份仍可能含有模型密钥。升级不会清除旧文件中的密钥；如果文件曾对外分享，请在模型服务端更换密钥。\n\n## English\n\n### New\n- Select multiple tags on a work’s detail page to find works matching all of them on supported sites. Subscription actions also reflect each site’s capabilities.\n\n### Improvements\n- Foldable and split-screen layouts adapt to the window, hinge and system bars. Returning to Discover restores your browsing position.\n- On Windows, open the article body, launch an online game or choose a resource channel from the detail page. Character cards can open or start a local Tavern conversation.\n- Windows and mobile can exchange reading notes, Tavern resources, edit history and conversations. Web and Android can exchange favorite categories, progress, history, notes, subscriptions, Tavern data, shared settings and optional site sign-in data. Restore reports identify items the destination could not import.\n\n### Fixes\n- Fixed Android video unexpectedly switching back to portrait and reloading after entering fullscreen, and playback and resume issues in split screen or after backgrounding the app.\n- Fixed media connection failures on some networks and Chinese font fallback and novel layout issues on iOS.\n- Fixed a Windows startup crash caused by missing interface resources and inconsistent settings, site sessions and library data after an interrupted restore.\n- Web backups exclude Tavern model connections, parameters and API keys. Importing an older backup preserves the local model configuration.\n\n### Plugin updates\n- E-Hentai 0.0.23, nhentai 0.0.14, JM 0.0.13 and WNACG 0.0.9 support filtering works by multiple tags.\n- 51CG, Heiliao and MRDS have been updated to 0.0.11 with improved video parsing in posts.\n- yande.re 0.0.11, Gelbooru 0.0.11 and HentaiHaven 0.0.6 improve detail loading. yande.re also fixes loading original images.\n- Picacomic 0.0.14 fixes list parsing and pagination.\n\n### Notes\n- Older Web backups may still contain model API keys. Updating the app leaves those files intact. If you shared such a file, rotate the key with your model provider.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
-          "size": 18037274,
-          "minOSVersion": "15.0"
         }
       ]
     },
@@ -620,6 +620,16 @@
     }
   ],
   "news": [
+    {
+      "title": "HentaiPark 0.19.2",
+      "identifier": "hentaipark-0.19.2",
+      "caption": "HentaiPark v0.19.2",
+      "date": "2026-12-31",
+      "tintColor": "#C96442",
+      "notify": true,
+      "appID": "com.hentaipark.hentaiPark",
+      "url": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.19.2"
+    },
     {
       "title": "PiliPlus 2.2.2-pre3",
       "identifier": "pili-2.2.2-pre3",
@@ -889,16 +899,6 @@
       "notify": true,
       "appID": "com.hentaipark.hentaiPark",
       "url": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
-    },
-    {
-      "title": "HentaiPark 0.15.5",
-      "identifier": "hentaipark-0.15.5",
-      "caption": "HentaiPark v0.15.5",
-      "date": "2026-11-29",
-      "tintColor": "#C96442",
-      "notify": true,
-      "appID": "com.hentaipark.hentaiPark",
-      "url": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.5"
     },
     {
       "title": "PiliPlus 2.2.1",
