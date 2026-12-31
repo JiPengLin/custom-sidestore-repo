@@ -241,6 +241,15 @@
       "category": "social",
       "versions": [
         {
+          "version": "1.5.1",
+          "buildVersion": "1",
+          "date": "2026-12-30",
+          "localizedDescription": "## 这次更新\n\n- 修复 iOS 27 再点「首页」不刷新的问题。在推荐或热点列表点当前标签，回到顶部并刷新。正在看首页打开的帖子或搜索结果时，第一次点击先返回列表。\n- 切到后台再回来，保留原来的内容、热点分区和滚动位置。下拉刷新、工具栏刷新和已开启的每日签到仍然可用。\n- 适配 iPhone Duo。横向展开后可同时看列表和帖子，折回外屏、转屏或放大字号时能继续阅读。搜索、作者资料、楼中楼、回复草稿和附件可随窗口切换保留。\n- 修复从楼中楼的头像或昵称开始上滑时，手指松开后偶尔误进用户主页的问题。轻点头像仍能打开主页，滚动和下拉关闭保持原来的操作。\n- 修复偶尔点完楼中楼的「完成」后，灰色遮罩还挡着帖子、无法继续操作的问题。\n- 修复从链接进入指定回复时偶尔停在主楼的问题。开始滑动后，应用会停止自动定位。\n- 回复选图后，给缩略图和移除按钮留出空间，减少键盘弹出时的遮挡。添加、移除和重新打开草稿时会保留正文。\n- 修复点击标题框边缘后文字仍然输入正文的问题。改善小屏横向编辑、进吧页大字号操作和全屏图片居中。修复连续开合后工具栏按钮消失、返回网页后无法再次打开链接，以及恢复阅读位置的提示过早消失等问题。扩大「回到顶部」按钮，把提示放在回复栏上方，避免盖住楼层作者。\n- 把语音播放和视频切换声音时可能耗时的操作移出主线程，减少卡顿。关闭播放器、切到后台或断开耳机后，未完成的加载不会重新启动播放。修复发帖提示关闭时重复更新界面的问题。\n\n## 安装与校验\n\n适用于 iOS 16.4 及以上系统。下载 **TiebaPure-v1.5.1-unsigned.ipa** 后需自行签名。构建号 65，使用 Xcode 27.3 构建。Duo 相关验证使用苹果模拟器。\n\nSHA-256 为 `ca69f34776ec9bc5110f380193f1cce1f1376597913cc57b756188c25737e6d4`。\n\n[版本说明和测试范围](https://github.com/infinityf4p/TiebaPure-iOS/blob/v1.5.1/docs/release-1.5.1.md) · [全部代码变更](https://github.com/infinityf4p/TiebaPure-iOS/compare/v1.5.0...v1.5.1)",
+          "downloadURL": "https://gh-proxy.com/https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.5.1/TiebaPure-v1.5.1-unsigned.ipa",
+          "size": 9595357,
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "1.5.0",
           "buildVersion": "1",
           "date": "2026-12-28",
@@ -364,15 +373,6 @@
           "localizedDescription": "## 主要修复\n\n- 修复 iOS 验证码登录：兼容百度在 WebKit 中实际下发的 Cookie 属性，在精确 HTTPS 成功回调后安全提取并保存账号。\n- 登录成功回调不再渲染，避免其 Universal Link 调起官方贴吧 App；同时拦截 `window.open`、外部 App scheme 和应用商店跳转。\n- 修复首页和帖子页下拉刷新距离、非顶部误触发、搜索框错位与刷新动画问题。\n- 搜索改为独立页面，支持搜索历史、一次返回和中间右滑返回。\n- 恢复帖子、搜索及楼中楼的交互式返回动画，并修复图片区域右滑误打开预览。\n- 帖子主贴、楼层回复和楼中楼内容不再被单行或省略号截断；优化回复布局、分隔线和“查看全部回复”高度。\n- 图片查看器支持再次点击返回来源页及保存原图，并加强下载大小、MIME、像素和 URL 安全校验。\n- 统一公开作者信息为 `infinityf4p`，并保留 TiebaLite 来源、GPL 和第三方资源说明。\n\n## 安全与隐私\n\n- 登录账号使用 Keychain，登录 WebView 使用非持久数据仓库，API 使用独立 ephemeral URLSession。\n- Release 版本不输出登录诊断，不包含 DEBUG 登录夹具、签名或描述文件。\n- 隐私清单与 `PRIVACY.md` 已同步更新。\n\n## 验证\n\n- iPhone 17 / iOS 26.1 模拟器完整测试：171 通过、4 项按条件跳过、0 失败（共 175 项）。\n- `xcodebuild analyze`：通过。\n- unsigned IPA 结构、隐私清单、作者信息和私钥/令牌扫描：通过。\n\n## 安装说明\n\nRelease 附件为 unsigned IPA，安装前需要使用你自己的证书和描述文件签名。\n\nSHA-256：`1aac980cf97a77b57af27b79508e966c71fe3981f52c859a8a3e567bb5237031`",
           "downloadURL": "https://gh-proxy.com/https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.0.2/TiebaPure-v1.0.2-unsigned.ipa",
           "size": 2061440,
-          "minOSVersion": "16.4"
-        },
-        {
-          "version": "1.0.1",
-          "buildVersion": "1",
-          "date": "2026-07-14",
-          "localizedDescription": "# TiebaPure-iOS v1.0.1\n\n本版本集中修复首页刷新、搜索流程、帖子与楼中楼显示，以及图片查看交互。\n\n## 修复与改进\n\n- 缩短首页和帖子页的下拉刷新触发距离，修复刷新后搜索框裁切、帖子列表顶部异常留白\n- 将搜索移动到右上角独立页面，支持一步返回、中间右划返回和本地搜索历史管理\n- 帖子主贴、评论及楼中楼改为完整显示，不再错误限制为单行或出现省略号\n- 优化“查看全部回复”、回复头像/用户名/正文、时间与 IP 属地的间距和对齐\n- 楼中楼增加清晰分界线和中间右划关闭；恢复帖子页中间右划返回\n- 图片查看页支持再次点击返回，并增加保存原图到系统照片功能\n- 补充刷新、搜索历史、正文映射、返回手势及 fixture UI 回归测试\n\n## 安装说明\n\n附件 `TiebaPure-unsigned.ipa` 为未签名 IPA。安装前必须使用你自己的开发者证书或签名工具完成签名；本项目不提供任何签名证书。\n\n## 来源与许可\n\n本项目借鉴并移植自 [HuanCheng65/TiebaLite](https://github.com/HuanCheng65/TiebaLite/tree/4.0-dev)，固定参考版本为 `4.0-dev@2885b2aabbbf47aba7bf12b1cd7cbc03b1f5ec15`。\n\n代码和可追溯衍生材料采用 `GPL-3.0-only`。54 个 PNG 表情资源的来源与再分发许可未知；该披露不消除版权风险。本项目为非官方项目，与百度及 TiebaLite 原作者不存在隶属或认可关系。\n\n## 校验\n\n- 版本：`1.0.1 (2)`\n- Bundle ID：`dev.kevinchen.tiebapure`\n- SHA-256：`07b4168824f38689d4155a2cd51abdc73d978a976b9a8a8f6a3ffe399c9f933b`\n- [GitHub Actions 验证](https://github.com/infinityf4p/TiebaPure-iOS/actions/runs/29298442470)",
-          "downloadURL": "https://gh-proxy.com/https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.0.1/TiebaPure-unsigned.ipa",
-          "size": 2031674,
           "minOSVersion": "16.4"
         }
       ]
@@ -629,6 +629,16 @@
       "notify": true,
       "appID": "com.example.piliplus",
       "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre3"
+    },
+    {
+      "title": "TiebaPure 1.5.1",
+      "identifier": "tieba-1.5.1",
+      "caption": "TiebaPure-iOS v1.5.1",
+      "date": "2026-12-30",
+      "tintColor": "#4E6EF2",
+      "notify": true,
+      "appID": "com.infinityf4p.TiebaPure",
+      "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.1"
     },
     {
       "title": "HentaiPark 0.19.1",
@@ -1189,16 +1199,6 @@
       "notify": true,
       "appID": "com.infinityf4p.TiebaPure",
       "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.0.2"
-    },
-    {
-      "title": "TiebaPure 1.0.1",
-      "identifier": "tieba-1.0.1",
-      "caption": "TiebaPure-iOS v1.0.1",
-      "date": "2026-07-14",
-      "tintColor": "#4E6EF2",
-      "notify": true,
-      "appID": "com.infinityf4p.TiebaPure",
-      "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.0.1"
     }
   ]
 }
